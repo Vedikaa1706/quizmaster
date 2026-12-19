@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Category | QuizMaster</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f3fb;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 70px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        h2 {
+            color: #7865f5;
+        }
+
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+        }
+
+        button {
+            background: #7865f5;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #7865f5;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Edit Category</h2>
+
+        <form method="POST">
+
+            <label>Category Name</label>
+
+            <input
+                type="text"
+                name="category_name"
+                value="{{ category.category_name }}"
+                required
+            >
+
+            <button type="submit">Update Category</button>
+
+        </form>
+
+        <a href="{{ url_for('manage_categories') }}">
+            ← Back to Categories
+        </a>
+
+    </div>
+
+</body>
+</html>

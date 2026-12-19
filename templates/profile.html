@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | QuizMaster</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="profile-container">
+
+    <div class="profile-header">
+        <div class="profile-avatar">
+            {{ user.name[0]|upper }}
+        </div>
+
+        <h1>Hey, {{ user.name }}! 👋</h1>
+        <p>Welcome to your little corner of QuizMaster.</p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="flash-message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="profile-card">
+        <h2>About You</h2>
+
+        <div class="profile-detail">
+            <span>👤 Name</span>
+            <strong>{{ user.name }}</strong>
+        </div>
+
+        <div class="profile-detail">
+            <span>📧 Email</span>
+            <strong>{{ user.email }}</strong>
+        </div>
+
+        <div class="profile-detail">
+            <span>🎓 Account Type</span>
+            <strong>{{ user.role }}</strong>
+        </div>
+    </div>
+
+    <div class="profile-card">
+        <h2>Edit Profile ✏️</h2>
+
+        <form method="POST" action="{{ url_for('profile') }}">
+
+            <div class="profile-detail">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name"
+                       value="{{ user.name }}" required>
+            </div>
+
+            <div class="profile-detail">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email"
+                       value="{{ user.email }}" required>
+            </div>
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+    </div>
+    <div class="profile-actions">
+    <a href="{{ url_for('change_password') }}">🔐 Change Password</a>
+</div>
+
+
+<div class="profile-card">
+    <h2>⭐ My Top 5 Interests</h2>
+    <p>Your most explored quiz categories.</p>
+
+    {% if top_interests %}
+        <div class="profile-interests">
+            {% for interest in top_interests %}
+                <div class="profile-detail">
+                    <strong>{{ loop.index }}. {{ interest.category_name }}</strong>
+                    <span>{{ interest.quiz_count }} quizzes completed</span>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>You haven't completed any quizzes yet. Start exploring!</p>
+    {% endif %}
+</div>
+
+    <div class="profile-actions">
+        <a href="{{ url_for('my_results') }}">📊 My Quiz History</a>
+        <a href="{{ url_for('quizzes') }}">📝 Explore Quizzes</a>
+        <a href="{{ url_for('home') }}">🏠 Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

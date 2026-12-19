@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | QuizMaster</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f3fb;
+            color: #222;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: #17172e;
+            color: white;
+            position: fixed;
+            padding: 25px 18px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #a99cff;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #ddd;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #7865f5;
+            color: white;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 35px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1 {
+            color: #7865f5;
+            margin: 0;
+        }
+
+        .welcome {
+            color: #777;
+            margin-top: 10px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 22px;
+            margin-top: 35px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px #e5e2f0;
+        }
+
+        .card h3 {
+            color: #777;
+            font-size: 15px;
+        }
+
+        .card p {
+            font-size: 32px;
+            font-weight: bold;
+            color: #7865f5;
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            margin-top: 40px;
+            color: #333;
+        }
+
+        .logout {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+        }
+
+        @media (max-width: 650px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .sidebar .logout {
+                position: static;
+                margin-top: 20px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">QuizMaster</div>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="active">
+            ▦ Dashboard
+        </a>
+
+        <a href="{{ url_for('manage_categories') }}" class="nav-link">
+    Manage Categories
+</a>
+
+       <a href="{{ url_for('manage_quizzes') }}" class="nav-link">Manage Quizzes
+</a>
+
+       <a href="{{ url_for('manage_questions') }}" class="nav-link">
+    Manage Questions
+</a>
+
+      
+        <div class="logout"><a href="{{ url_for('manage_users') }}" class="nav-link">
+    Manage Users
+</a>
+            <a href="{{ url_for('logout') }}">↪ Logout</a>
+            <a href="{{ url_for('home') }}">← Student Website</a>
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <div class="header">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p class="welcome">
+                    Welcome, {{ session.get('user_name', 'Admin') }}!
+                    Manage your QuizMaster platform here.
+                </p>
+            </div>
+        </div>
+
+
+       
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Categories</h3>
+        <p>{{ total_categories }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Quizzes</h3>
+        <p>{{ total_quizzes }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Questions</h3>
+        <p>{{ total_questions }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Users</h3>
+        <p>{{ total_users }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Students</h3>
+        <p>{{ total_students }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Admin Accounts</h3>
+        <p>{{ total_admins }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Quiz Attempts</h3>
+        <p>{{ total_attempts }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Most Popular Quiz</h3>
+        <p style="font-size: 20px;">
+            {{ popular_quiz.title if popular_quiz else 'No attempts yet' }}
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Most Popular Category</h3>
+        <p style="font-size: 20px;">
+            {{ popular_category.category_name if popular_category else 'No attempts yet' }}
+        </p>
+    </div>
+
+</div>
+
+
+
+<h2 class="section-title">Recent Quiz Attempts</h2>
+
+<div class="card" style="overflow-x: auto;">
+
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+
+    <tr style="background: #f4f3fb;">
+        <th style="padding: 15px;">Student</th>
+        <th style="padding: 15px;">Quiz</th>
+        <th style="padding: 15px;">Score</th>
+        <th style="padding: 15px;">Status</th>
+    </tr>
+
+    {% for attempt in recent_attempts %}
+    <tr>
+        <td style="padding: 15px; border-bottom: 1px solid #eee;">
+            {{ attempt.student_name }}
+        </td>
+
+        <td style="padding: 15px; border-bottom: 1px solid #eee;">
+            {{ attempt.quiz_title }}
+        </td>
+
+        <td style="padding: 15px; border-bottom: 1px solid #eee;">
+            {{ attempt.score }} / {{ attempt.total_questions }}
+        </td>
+
+        <td style="padding: 15px; border-bottom: 1px solid #eee;">
+            {% if attempt.completed_at %}
+                <span style="color: #27ae60; font-weight: bold;">
+                    Completed
+                </span>
+            {% else %}
+                <span style="color: #e59b32; font-weight: bold;">
+                    In Progress
+                </span>
+            {% endif %}
+        </td>
+    </tr>
+
+    {% else %}
+    <tr>
+        <td colspan="4" style="padding: 20px; text-align: center;">
+            No quiz attempts found.
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+</div>
+
+        <h2 class="section-title">Platform Overview</h2>
+
+        <p class="welcome">
+            Use the sidebar to manage categories, quizzes, questions
+            and registered users.
+        </p>
+
+    </main>
+
+</body>
+</html>

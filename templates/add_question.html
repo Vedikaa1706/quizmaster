@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Question | QuizMaster</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f3fb;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: #252542;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .radio-option {
+            margin-top: 12px;
+        }
+
+        .radio-option input {
+            width: auto;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 22px;
+            background: #7865f5;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6250d8;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #7865f5;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Add New Question</h2>
+
+    <form method="POST">
+
+        <label>Select Quiz</label>
+        <select name="quiz_id" required>
+            <option value="">Choose Quiz</option>
+            {% for quiz in quizzes %}
+                <option value="{{ quiz.quiz_id }}">
+                    {{ quiz.title }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Question</label>
+        <textarea name="question_text" rows="3" required></textarea>
+
+        <label>Explanation</label>
+        <textarea name="explanation" rows="3"></textarea>
+
+        <label>Option 1</label>
+        <input type="text" name="option1" required>
+
+        <label>Option 2</label>
+        <input type="text" name="option2" required>
+
+        <label>Option 3</label>
+        <input type="text" name="option3" required>
+
+        <label>Option 4</label>
+        <input type="text" name="option4" required>
+
+        <label>Select Correct Answer</label>
+
+        {% for i in range(1, 5) %}
+        <div class="radio-option">
+            <input type="radio" name="correct_option"
+                   value="{{ i }}" required>
+            Option {{ i }}
+        </div>
+        {% endfor %}
+
+        <button type="submit">Add Question</button>
+
+    </form>
+
+    <a href="{{ url_for('manage_questions') }}">← Back to Manage Questions</a>
+
+</div>
+
+</body>
+</html>

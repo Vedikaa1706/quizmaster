@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Quizzes | QuizMaster</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="quiz-list-page">
+
+        <header class="quiz-list-header">
+            <a href="{{ url_for('home') }}" class="back-link">← Dashboard</a>
+            <h1>Explore Quizzes</h1>
+            <p>Choose a quiz and test your knowledge!</p>
+        </header>
+
+        <section class="quiz-list-grid">
+
+            {% if quizzes %}
+
+                {% for quiz in quizzes %}
+
+                <div class="quiz-list-card">
+
+                    <span class="quiz-difficulty {{ quiz.difficulty|lower }}">
+                        {{ quiz.difficulty }}
+                    </span>
+
+                    <h2>{{ quiz.title }}</h2>
+
+                    <p>{{ quiz.description or 'Test your knowledge with this quiz.' }}</p>
+
+                    <div class="quiz-details">
+                        <span>📚 {{ quiz.category_name or 'General' }}</span>
+                        <span>⏱️ {{ quiz.duration }} minutes</span>
+                    </div>
+
+                    <a href="{{ url_for('start_quiz', quiz_id=quiz.quiz_id) }}"
+   class="start-quiz-btn">
+    Start Quiz →
+</a>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="no-quizzes">
+                    <h2>No Quizzes Available</h2>
+                    <p>Quizzes will appear here soon.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+</body>
+</html>

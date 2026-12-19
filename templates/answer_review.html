@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let's Review | QuizMaster</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="friendly-review">
+
+    <div class="review-heading">
+        <div class="review-emoji">🎯</div>
+        <h1>Let's see how you did!</h1>
+        <p>No pressure! Every mistake is a chance to learn something new. 💜</p>
+    </div>
+
+    {% for item in answers %}
+    <div class="friendly-question">
+
+        <div class="question-top">
+            <span>QUESTION {{ loop.index }}</span>
+
+            {% if item.is_correct %}
+                <span class="friendly-correct">✓ You got it!</span>
+            {% else %}
+                <span class="friendly-wrong">↗ Let's learn</span>
+            {% endif %}
+        </div>
+
+        <h3>{{ item.question_text }}</h3>
+
+        <div class="your-answer">
+            <small>Your answer</small>
+            <p>{{ item.selected_answer or "Not answered" }}</p>
+        </div>
+
+        {% if not item.is_correct %}
+        <div class="correct-answer">
+            <small>Correct answer</small>
+            <p>{{ item.correct_answer }}</p>
+        </div>
+        {% endif %}
+
+        {% if item.explanation %}
+        <div class="friendly-explanation">
+            <span>💡</span>
+            <div>
+                <strong>Quick tip</strong>
+                <p>{{ item.explanation }}</p>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+    {% endfor %}
+
+    <div class="review-footer">
+        <h2>Keep going, you're learning! 🚀</h2>
+        <p>One quiz at a time, one step closer to getting better.</p>
+
+        <a href="{{ url_for('my_results') }}" class="friendly-back-btn">
+            Back to My Results →
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

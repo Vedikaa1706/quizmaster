@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Question | QuizMaster</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f3fb;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: #7865f5;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .radio-option input {
+            width: auto;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #7865f5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit Question</h2>
+
+    <form method="POST">
+
+        <label>Select Quiz</label>
+        <select name="quiz_id" required>
+            {% for quiz in quizzes %}
+            <option value="{{ quiz.quiz_id }}"
+                {% if quiz.quiz_id == question.quiz_id %}selected{% endif %}>
+                {{ quiz.title }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Question</label>
+        <textarea name="question_text" required>{{ question.question_text }}</textarea>
+
+        <label>Explanation</label>
+        <textarea name="explanation">{{ question.explanation or '' }}</textarea>
+
+        {% for option in options %}
+        <label>Option {{ loop.index }}</label>
+        <input type="text" name="option{{ loop.index }}"
+               value="{{ option.option_text }}" required>
+
+        <div class="radio-option">
+            <input type="radio" name="correct_option"
+                   value="{{ loop.index }}"
+                   {% if option.is_correct %}checked{% endif %}
+                   required>
+            <span>Correct Answer</span>
+        </div>
+        {% endfor %}
+
+        <button type="submit">Update Question</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

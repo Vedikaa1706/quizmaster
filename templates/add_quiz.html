@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Quiz | QuizMaster</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f3fb;
+            padding: 30px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #e5e2f0;
+        }
+
+        h1 {
+            color: #7865f5;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 22px;
+            padding: 12px 22px;
+            background: #7865f5;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #7865f5;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add New Quiz</h1>
+
+    <form method="POST">
+
+        <label>Quiz Title</label>
+        <input type="text" name="title" required>
+
+        <label>Category</label>
+        <select name="category_id" required>
+            <option value="">Select Category</option>
+
+            {% for category in categories %}
+            <option value="{{ category.category_id }}">
+                {{ category.category_name }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <label>Description</label>
+        <textarea name="description" rows="3"></textarea>
+
+        <label>Difficulty</label>
+        <select name="difficulty" required>
+            <option value="">Select Difficulty</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+        </select>
+
+        <label>Duration (minutes)</label>
+        <input type="number" name="duration" min="1" required>
+
+        <button type="submit">Add Quiz</button>
+
+    </form>
+
+    <a href="{{ url_for('manage_quizzes') }}" class="back">
+        ← Back to Manage Quizzes
+    </a>
+
+</div>
+
+</body>
+</html>

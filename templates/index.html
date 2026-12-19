@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuizMaster | Student Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">Q</span>
+            <h2>QuizMaster</h2>
+        </div>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <a href="{{ url_for('home') }}" class="nav-link active">▦ Dashboard</a>
+            <a href="{{ url_for('quizzes') }}" class="nav-link">▤ Explore Quizzes</a>
+            <a href="{{ url_for('my_results') }}" class="nav-link">◷ My History</a>
+            <a href="{{ url_for('profile') }}" class="nav-link">👤 My Profile</a>
+            <a href="{{ url_for('analytics') }}" class="nav-link">📊 Performance Analytics</a>
+            <a href="{{ url_for('admin_login') }}" class="nav-link">🔐 Admin Login</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="nav-link">⚙ Settings</a>
+            <a href="{{ url_for('logout') }}" class="nav-link">↪ Logout</a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Dashboard Header -->
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Ready to learn something new?</p>
+            </div>
+
+            <div class="header-auth-buttons">
+
+                {% if session.get('user_id') %}
+
+                    <span class="welcome-user">
+                        Hi, {{ session.get('user_name') }}!
+                    </span>
+
+                    <a href="{{ url_for('logout') }}" class="header-logout-btn">
+                        Logout
+                    </a>
+
+                {% else %}
+
+                    <a href="{{ url_for('login') }}" class="header-login-btn">
+                        Login
+                    </a>
+
+                    <a href="{{ url_for('register') }}" class="header-register-btn">
+                        Register
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </header>
+
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+
+            <h1>
+                {% if session.get('user_id') %}
+                    Welcome back, {{ session.get('user_name') }}! 👋
+                {% else %}
+                    Welcome to QuizMaster! 👋
+                {% endif %}
+            </h1>
+
+            <div>
+                <span class="banner-label">
+                    YOUR LEARNING JOURNEY
+                </span>
+
+                <h2>Keep learning, keep growing! 🚀</h2>
+
+                <p>
+                    Every quiz brings you one step closer to your goals.
+                </p>
+
+                <a href="{{ url_for('quizzes') }}" class="header-register-btn">
+                    Explore Quizzes →
+                </a>
+            </div>
+
+            <div class="banner-art">🧠</div>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">📚</div>
+                <p>Quizzes Completed</p>
+                <h2>{{ stats.quizzes_completed }}</h2>
+                <span>Total completed quizzes</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">🎯</div>
+                <p>Average Score</p>
+                <h2>{{ stats.average_score }}%</h2>
+                <span>Your overall performance</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">🔥</div>
+                <p>Questions Answered</p>
+                <h2>{{ stats.questions_answered }}</h2>
+                <span>Keep learning!</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">🏆</div>
+                <p>Learning Progress</p>
+                <h2>{{ stats.learning_progress }}%</h2>
+                <span>Your correct answer rate</span>
+            </div>
+
+        </section>
+
+
+        <!-- Main Grid -->
+        <section class="content-grid">
+
+            <!-- Popular Categories -->
+            <div class="panel">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Popular Categories</h2>
+                        <p>Choose a subject and test your knowledge.</p>
+                    </div>
+
+                    <a href="{{ url_for('all_categories') }}">View all →</a>
+
+                </div>
+
+                <div class="category-grid">
+
+                    {% for category in categories %}
+
+                    <a href="{{ url_for('quizzes', category_id=category.category_id) }}"
+                       class="category-card">
+
+                        <div class="category-icon purple">📚</div>
+                        <h3>{{ category.category_name }}</h3>
+                        <p>Explore Quizzes →</p>
+
+                    </a>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- Recent Activity -->
+            <div class="panel activity-panel">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Recent Activity</h2>
+                        <p>Your latest quiz attempts.</p>
+                    </div>
+
+                </div>
+
+                {% for activity in recent_activity %}
+
+                <div class="activity-item">
+
+                    <div class="activity-icon purple">📝</div>
+
+                    <div>
+                        <h4>{{ activity.title }}</h4>
+
+                        <p>
+                            {{ activity.total_questions }} Questions
+                        </p>
+                    </div>
+
+                    {% if activity.completed_at %}
+
+                        <strong>
+                            {{ ((activity.score / activity.total_questions) * 100)|round|int if activity.total_questions > 0 else 0 }}%
+                        </strong>
+
+                    {% else %}
+
+                        <strong style="color: #e59b32;">
+                            In Progress
+                        </strong>
+
+                    {% endif %}
+
+                </div>
+
+                {% else %}
+
+                    <p>No recent quiz activity yet. Start your first quiz!</p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- Bottom Section -->
+        <section class="bottom-grid">
+
+            <!-- Performance Overview -->
+            <div class="panel">
+
+                <h2>Performance Overview</h2>
+
+                <p>Your learning progress at a glance.</p>
+
+                <div class="progress-info">
+                    <span>Overall Performance</span>
+                    <strong>{{ stats.average_score }}%</strong>
+                </div>
+
+                <div class="progress-bar">
+<div class="progress-fill"
+     data-width="{{ stats.average_score }}">
+</div>
+                </div>
+
+                <p class="progress-message">
+
+                    {% if stats.average_score >= 80 %}
+                        Excellent work! Keep it up! 🎉
+
+                    {% elif stats.average_score >= 50 %}
+                        Good progress! Keep improving! 🚀
+
+                    {% elif stats.average_score > 0 %}
+                        Keep practising. You can do better! 💪
+
+                    {% else %}
+                        Start your first quiz to track your performance!
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+
+            <!-- Weekly Goal -->
+            <div class="panel goal-panel">
+
+                <div class="goal-icon">🎯</div>
+
+                <div>
+                    <h2>Weekly Goal</h2>
+                    <p>Complete 5 quizzes this week.</p>
+                    <h3>{{ weekly_completed }} / 5 Completed</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+            © 2026 QuizMaster. Learn smarter, achieve more.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script>
+    const progressBar = document.querySelector('.progress-fill');
+
+    if (progressBar) {
+        progressBar.style.width = progressBar.dataset.width + '%';
+    }
+</script>
+
+</body>
+</html>

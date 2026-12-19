@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ quiz.title }} | QuizMaster</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="take-quiz-page">
+
+        <div class="take-quiz-header">
+            <a href="{{ url_for('quizzes') }}" class="back-link">
+                ← Back to Quizzes
+            </a>
+
+            <h1>{{ quiz.title }}</h1>
+
+            <p>{{ quiz.description }}</p>
+
+            <div class="quiz-info">
+               <span>⏱️ Time Limit: {{ time_limit }} Minutes</span>
+                <span>📝 {{ questions|length }} Questions</span>
+                <span>🎯 {{ quiz.difficulty }}</span>
+            </div>
+
+           <h2 id="quiz-timer" data-remaining="{{ remaining_seconds|int }}">
+    Time Remaining: <span id="countdown">00:00</span>
+</h2>
+            <p id="timer-warning" style="color: red; display: none;">
+                Warning! Only 1 minute remaining!
+            </p>
+        </div>
+
+        <form id="quiz-form"
+              action="{{ url_for('submit_quiz', attempt_id=attempt_id) }}"
+              method="POST">
+
+            {% for question in questions %}
+
+            <div class="question-card">
+
+                <h3>
+                    Question {{ loop.index }} of {{ questions|length }}
+                </h3>
+
+                <p class="question-text">
+                    {{ question.question_text }}
+                </p>
+
+                <div class="options-list">
+
+                    {% for option in question.options %}
+
+                    <label class="quiz-option">
+
+                        <input type="radio"
+                               name="question_{{ question.question_id }}"
+                               value="{{ option.option_id }}"
+                               required>
+
+                        <span>{{ option.option_text }}</span>
+
+                    </label>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+            <button type="submit" class="submit-quiz-btn">
+                Submit Quiz →
+            </button>
+
+        </form>
+
+    </div>
+
+    <script>
+       const timerElement = document.getElementById('quiz-timer');
+let remainingSeconds = Number(timerElement.dataset.remaining);
+        const countdown = document.getElementById('countdown');
+        const warning = document.getElementById('timer-warning');
+        const quizForm = document.getElementById('quiz-form');
+
+        function updateTimer() {
+
+            let minutes = Math.floor(remainingSeconds / 60);
+            let seconds = remainingSeconds % 60;
+
+            countdown.textContent =
+                String(minutes).padStart(2, '0') + ':' +
+                String(seconds).padStart(2, '0');
+
+            if (remainingSeconds <= 60 && remainingSeconds > 0) {
+                warning.style.display = 'block';
+            }
+
+            if (remainingSeconds <= 0) {
+                countdown.textContent = '00:00';
+                quizForm.submit();
+                return;
+            }
+
+            remainingSeconds--;
+        }
+
+        updateTimer();
+
+        const timerInterval = setInterval(function() {
+
+            if (remainingSeconds <= 0) {
+                clearInterval(timerInterval);
+                return;
+            }
+
+            updateTimer();
+
+        }, 1000);
+    </script>
+
+</body>
+</html>

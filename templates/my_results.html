@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Results | QuizMaster</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="my-results-page">
+
+        <div class="my-results-header">
+            <h1>My Quiz History 📊</h1>
+            <p>Track your learning progress and previous quiz performances.</p>
+        </div>
+
+        {% if results %}
+
+        <div class="results-table-container">
+
+            <table class="results-table">
+
+                <thead>
+                    <tr>
+                        <th>Quiz Name</th>
+                        <th>Score</th>
+                        <th>Percentage</th>
+                        <th>Completion Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for result in results %}
+                    <tr>
+                        <td>{{ result.title }}</td>
+
+                        <td>
+                            {{ result.score }}/{{ result.total_questions }}
+                        </td>
+
+                        <td>
+                            <span class="history-percentage">
+                                {{ result.percentage }}%
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ result.completed_at }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-results">
+            <h2>No Quiz Attempts Yet!</h2>
+            <p>Complete your first quiz to see your results here.</p>
+
+            <a href="{{ url_for('quizzes') }}" class="browse-quizzes-btn">
+                Explore Quizzes →
+            </a>
+        </div>
+
+        {% endif %}
+
+        <a href="{{ url_for('home') }}" class="back-home-btn">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

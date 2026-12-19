@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Performance | QuizMaster</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="analytics-container">
+
+    <div class="analytics-header">
+        <h1>Your Learning Journey 📊</h1>
+        <p>Look how far you've come. Keep learning and keep growing!</p>
+    </div>
+
+    <div class="analytics-cards">
+
+        <div class="analytics-card">
+            <span>📝</span>
+            <h2>{{ total_quizzes }}</h2>
+            <p>Quizzes Attempted</p>
+        </div>
+
+        <div class="analytics-card">
+            <span>📈</span>
+            <h2>{{ average_score }}%</h2>
+            <p>Average Score</p>
+        </div>
+
+        <div class="analytics-card">
+            <span>🏆</span>
+            <h2>{{ best_score }}%</h2>
+            <p>Best Score</p>
+        </div>
+
+    </div>
+
+    <div class="analytics-message">
+        <h2>Keep it up! 🚀</h2>
+        <p>Every quiz you attempt helps you become better. Don't stop now!</p>
+
+        <a href="{{ url_for('quizzes') }}">Explore More Quizzes →</a>
+    </div>
+
+</div>
+
+</body>
+</html>

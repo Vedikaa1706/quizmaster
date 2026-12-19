@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Result | QuizMaster</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="result-page">
+
+        <div class="result-card">
+
+            <div class="result-icon">🏆</div>
+
+            <h1>Quiz Completed!</h1>
+
+            <p class="result-subtitle">
+                Great job! Here is how you performed.
+            </p>
+
+            <h2 class="result-quiz-title">{{ quiz.title }}</h2>
+
+            <div class="score-circle">
+                <div>
+                    <h2>{{ percentage }}%</h2>
+                    <span>Your Score</span>
+                </div>
+            </div>
+
+            <h2 class="result-message">
+                {% if percentage >= 80 %}
+                    Excellent Work! 🌟
+                {% elif percentage >= 60 %}
+                    Great Job! 👏
+                {% elif percentage >= 40 %}
+                    Good Effort! 💪
+                {% else %}
+                    Keep Practicing! 📚
+                {% endif %}
+            </h2>
+
+            <p class="result-description">
+                {% if percentage >= 80 %}
+                    Outstanding performance! You have a strong understanding of this topic.
+                {% elif percentage >= 60 %}
+                    Well done! Keep learning to improve your score.
+                {% elif percentage >= 40 %}
+                    You're making progress. A little more practice will help!
+                {% else %}
+                    Don't give up! Review the topic and try again.
+                {% endif %}
+            </p>
+
+            <div class="result-stats">
+
+                <div class="result-stat">
+                    <h3>{{ total_questions }}</h3>
+                    <p>Total Questions</p>
+                </div>
+
+                <div class="result-stat correct-stat">
+                    <h3>{{ correct_answers }}</h3>
+                    <p>Correct Answers</p>
+                </div>
+
+                <div class="result-stat incorrect-stat">
+                    <h3>{{ incorrect_answers }}</h3>
+                    <p>Incorrect Answers</p>
+                </div>
+
+            </div>
+
+            <div class="result-buttons">
+
+                <a href="{{ url_for('start_quiz', quiz_id=quiz.quiz_id) }}"
+                   class="retry-btn">
+                    Try Again ↻
+                </a>
+
+                <a href="{{ url_for('quizzes') }}"
+                   class="result-home-btn">
+                    Explore More Quizzes →
+                </a>
+
+                <a href="{{ url_for('review_answers', attempt_id=attempt_id) }}"
+   class="review-answer-btn">
+    <span>Review Your Answers</span>
+    <span>→</span>
+</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
