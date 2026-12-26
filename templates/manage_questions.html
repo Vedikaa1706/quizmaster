@@ -148,6 +148,12 @@
             </div>
         </td>
     </tr>
+        {% else %}
+    <tr>
+        <td colspan="4" style="text-align:center; padding:20px;">
+            No questions found.
+        </td>
+    </tr>
     {% endfor %}
 </table>
 
@@ -169,8 +175,11 @@
             if (index === 0) return;
 
             let questionText = row.cells[1].innerText.toLowerCase();
+            let quizTitle = row.cells[2].innerText.toLowerCase();
 
-            row.style.display = questionText.includes(searchValue) ? "" : "none";
+            row.style.display =
+                questionText.includes(searchValue) ||
+                quizTitle.includes(searchValue) ? "" : "none";
 
         });
 

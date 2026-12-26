@@ -12,8 +12,19 @@
 
 body {
     font-family: 'Inter', sans-serif;
-    background: #f5f6fb;
-    color: #20243a;
+    background: var(--page-bg);
+    color: var(--text-color);
+}
+/* CSS VARIABLES */
+:root {
+    --primary: var(--primary);
+    --primary-dark: var(--primary--dark);
+    --sidebar-bg: #17172e;
+    --page-bg: var(--page-bg);
+    --text-color: var(--text-color);
+    --muted-color: #777;
+    --border-color: var(--border-color);
+    --card-radius: 12px;
 }
 
 /* =========================================
@@ -29,7 +40,7 @@ body {
 
 .sidebar {
     width: 250px;
-    background: #17172e;
+    background: var(--sidebar-bg);
     color: white;
     padding: 28px 18px;
     display: flex;
@@ -45,7 +56,7 @@ body {
 }
 
 .logo-icon {
-    background: #7865f5;
+    background: var(--primary);
     padding: 10px 14px;
     border-radius: 10px;
     font-size: 20px;
@@ -64,7 +75,7 @@ body {
     letter-spacing: 1px;
 }
 
-nav {
+.sidebar nav {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -154,12 +165,12 @@ nav {
 
 .header-auth-buttons .header-login-btn {
     background: white;
-    color: #7865f5;
-    border: 2px solid #7865f5;
+    color: var(--primary);
+    border: 2px solid var(--primary);
 }
 
 .header-auth-buttons .header-login-btn:hover {
-    background: #7865f5;
+    background: var(--primary);
     color: white;
     transform: translateY(-3px);
     box-shadow: 0 6px 15px rgba(120, 101, 245, 0.2);
@@ -168,9 +179,9 @@ nav {
 /* REGISTER */
 
 .header-auth-buttons .header-register-btn {
-    background: linear-gradient(135deg, #7865f5, #5944d5);
+    background: linear-gradient(135deg, var(--primary), #5944d5);
     color: white;
-    border: 2px solid #7865f5;
+    border: 2px solid var(--primary);
     box-shadow: 0 4px 12px rgba(120, 101, 245, 0.2);
 }
 
@@ -205,7 +216,7 @@ nav {
 .avatar {
     width: 42px;
     height: 42px;
-    background: #7865f5;
+    background: var(--primary);
     color: white;
     display: grid;
     place-items: center;
@@ -370,26 +381,19 @@ nav {
 }
 
 .category-card {
-    border: 1px solid #eeeef4;
+    display: block;
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     padding: 17px;
+    color: inherit;
+    text-decoration: none;
     transition: 0.2s;
     cursor: pointer;
 }
 
 .category-card:hover {
     border-color: #8878f5;
-    transform: translateY(-3px);
-}
-
-.category-card h3 {
-    font-size: 13px;
-    margin: 12px 0 6px;
-}
-
-.category-card p {
-    color: #999bad;
-    font-size: 11px;
+    transform: translateY(-5px);
 }
 
 /* RECENT ACTIVITY */
@@ -511,7 +515,7 @@ footer {
 }
 
 .register-logo {
-    color: #7865f5;
+    color: var(--primary);
     font-size: 29px;
     font-weight: 800;
     text-align: center;
@@ -567,7 +571,7 @@ footer {
 }
 
 .form-group input:focus {
-    border-color: #7865f5;
+    border-color: var(--primary);
     box-shadow: 0 0 0 4px rgba(120, 101, 245, 0.12);
 }
 
@@ -587,7 +591,7 @@ footer {
     transform: translateY(-50%);
     border: none;
     background: transparent;
-    color: #7865f5;
+    color: var(--primary);
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -616,7 +620,7 @@ footer {
     margin-top: 10px;
     border: none;
     border-radius: 9px;
-    background: linear-gradient(135deg, #7865f5, #5944d5);
+    background: linear-gradient(135deg, var(--primary), #5944d5);
     color: white;
     font-size: 15px;
     font-weight: 700;
@@ -642,7 +646,7 @@ footer {
 }
 
 .login-link a {
-    color: #7865f5;
+    color: var(--primary);
     font-weight: 700;
     text-decoration: none;
     transition: 0.25s;
@@ -1955,7 +1959,7 @@ body:has(.result-page) {
 }
 
 .btn-edit {
-    background-color: #7865f5;
+    background-color: var(--primary);
 }
 
 .btn-edit:hover {
@@ -2001,12 +2005,12 @@ body:has(.result-page) {
 }
 
 .profile-card form input:focus {
-    border-color: #7865f5;
+    border-color: var(--primary);
     box-shadow: 0 0 0 3px rgba(120, 101, 245, 0.12);
 }
 
 .profile-card form button {
-    background: #7865f5;
+    background: var(--primary);
     color: white;
     border: none;
     padding: 12px 24px;
@@ -2017,5 +2021,5 @@ body:has(.result-page) {
 }
 
 .profile-card form button:hover {
-    background: #6250df;
+    background: var(--primary--dark);
 }

@@ -428,85 +428,7 @@ def submit_quiz(attempt_id):
         attempt_id=attempt_id
     )
 
-    # Get quiz attempt
-    cursor.execute("""
-        SELECT * FROM attempts
-        WHERE attempt_id = %s AND user_id = %s
-    """, (attempt_id, session['user_id']))
-
-    attempt = cursor.fetchone()
-
-    if not attempt:
-        cursor.close()
-        connection.close()
-        return redirect(url_for('quizzes'))
-
-    # Prevent submitting the same attempt again
-    if attempt['completed_at'] is not None:
-        cursor.close()
-        connection.close()
-        return redirect(url_for('quizzes'))
-
-    score = 0
-
-    # Get all questions
-    cursor.execute("""
-        SELECT question_id FROM questions
-        WHERE quiz_id = %s
-    """, (attempt['quiz_id'],))
-
-    questions = cursor.fetchall()
-
-    # Check and save answers
-    for question in questions:
-
-        question_id = question['question_id']
-
-        selected_option = request.form.get(
-            f'question_{question_id}'
-        )
-
-        if selected_option:
-
-            cursor.execute("""
-                SELECT is_correct FROM quiz_options
-                WHERE option_id = %s AND question_id = %s
-            """, (selected_option, question_id))
-
-            answer = cursor.fetchone()
-
-            is_correct = 0
-
-            if answer and answer['is_correct']:
-                score += 1
-                is_correct = 1
-
-            # Save selected answer
-            cursor.execute("""
-                INSERT INTO attempt_answers
-                (attempt_id, question_id, selected_option_id, is_correct)
-                VALUES (%s, %s, %s, %s)
-            """, (
-                attempt_id,
-                question_id,
-                selected_option,
-                is_correct
-            ))
-
-    # Update attempt score
-    cursor.execute("""
-        UPDATE attempts
-        SET score = %s,
-            completed_at = NOW()
-        WHERE attempt_id = %s
-    """, (score, attempt_id))
-
-    connection.commit()
-
-    cursor.close()
-    connection.close()
-
-    return f"Quiz submitted successfully! Your score is {score}/{len(questions)}"
+    
 
 
 # REGISTRATION
@@ -853,7 +775,12 @@ def profile():
                 """, (name, email, session['user_id']))
 
                 conn.commit()
-                flash('Profile updated successfully!')
+
+# Update the current session with the new profile details
+session['name'] = name
+session['email'] = email
+
+flash('Profile updated successfully!')
 
     cursor.execute("""
         SELECT name, email, role
@@ -916,34 +843,44 @@ def change_password():
             conn = get_db_connection()
             cursor = conn.cursor(dictionary=True)
 
-            cursor.execute("""
-                SELECT password_hash FROM users
-                WHERE user_id = %s
-            """, (session['user_id'],))
-
-            user = cursor.fetchone()
-
-            if user and check_password_hash(user['password_hash'], current_password):
-
-                new_hash = generate_password_hash(new_password)
-
+            try:
                 cursor.execute("""
-                    UPDATE users
-                    SET password_hash = %s
+                    SELECT password_hash FROM users
                     WHERE user_id = %s
-                """, (new_hash, session['user_id']))
+                """, (session['user_id'],))
 
-                conn.commit()
-                flash('Password changed successfully!', 'success')
+                user = cursor.fetchone()
 
-            else:
-                flash('Current password is incorrect.', 'error')
+                if not user or not check_password_hash(
+                    user['password_hash'], current_password
+                ):
+                    flash('Current password is incorrect.', 'error')
 
-            cursor.close()
-            conn.close()
+                elif check_password_hash(
+                    user['password_hash'], new_password
+                ):
+                    flash(
+                        'New password must be different from your current password.',
+                        'error'
+                    )
+
+                else:
+                    new_hash = generate_password_hash(new_password)
+
+                    cursor.execute("""
+                        UPDATE users
+                        SET password_hash = %s
+                        WHERE user_id = %s
+                    """, (new_hash, session['user_id']))
+
+                    conn.commit()
+                    flash('Password changed successfully!', 'success')
+
+            finally:
+                cursor.close()
+                conn.close()
 
     return render_template('change_password.html')
-
 
 @app.route('/analytics')
 def analytics():
@@ -1340,7 +1277,7 @@ def delete_quiz(quiz_id):
 
     if session.get('user_role') != 'admin':
         flash("Access denied! Admin only.", "error")
-        return redirect(url_for('dashboard'))
+        return redirect(url_for('home'))
 
     connection = None
     cursor = None
@@ -1406,7 +1343,7 @@ def manage_questions():
 
     if session.get('user_role') != 'admin':
         flash("Access denied! Admin only.", "error")
-        return redirect(url_for('dashboard'))
+        return redirect(url_for('home'))
 
     connection = get_db_connection()
     cursor = connection.cursor(dictionary=True)
@@ -1441,7 +1378,7 @@ def add_question():
 
     if session.get('user_role') != 'admin':
         flash("Access denied! Admin only.", "error")
-        return redirect(url_for('dashboard'))
+        return redirect(url_for('home'))
 
     connection = get_db_connection()
     cursor = connection.cursor(dictionary=True)
@@ -1505,7 +1442,7 @@ def edit_question(question_id):
 
     if session.get('user_role') != 'admin':
         flash("Access denied! Admin only.", "error")
-        return redirect(url_for('dashboard'))
+        return redirect(url_for('home'))
 
     connection = get_db_connection()
     cursor = connection.cursor(dictionary=True)
@@ -1595,7 +1532,7 @@ def delete_question(question_id):
 
     if session.get('user_role') != 'admin':
         flash("Access denied! Admin only.", "error")
-        return redirect(url_for('dashboard'))
+        return redirect(url_for('home'))
 
     connection = get_db_connection()
     cursor = connection.cursor(dictionary=True)
@@ -1641,7 +1578,7 @@ def manage_users():
 
     if session.get('user_role') != 'admin':
         flash("Access denied! Admin only.", "error")
-        return redirect(url_for('dashboard'))
+        return redirect(url_for('home'))
 
     connection = get_db_connection()
     cursor = connection.cursor(dictionary=True)
@@ -1670,7 +1607,7 @@ def change_user_role(user_id):
 
     if session.get('user_role') != 'admin':
         flash("Access denied! Admin only.", "error")
-        return redirect(url_for('dashboard'))
+        return redirect(url_for('home'))
 
     new_role = request.form.get('role')
 
@@ -1737,7 +1674,7 @@ def delete_user(user_id):
 
     if session.get('user_role') != 'admin':
         flash("Access denied! Admin only.", "error")
-        return redirect(url_for('dashboard'))
+        return redirect(url_for('home'))
 
     if user_id == session.get('user_id'):
         flash("You cannot delete your own account.", "error")
@@ -1842,4 +1779,4 @@ def all_categories():
 )
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=False)

@@ -121,7 +121,7 @@
     <tr>
         <th>No.</th>
         <th>Quiz Title</th>
-        <th>Category ID</th>
+        <th>Category </th>
         <th>Difficulty</th>
         <th>Action</th>
     </tr>
@@ -130,7 +130,7 @@
     <tr>
         <td>{{ loop.index }}</td>
         <td>{{ quiz.title }}</td>
-        <td>{{ quiz.category_id }}</td>
+        <td>{{ quiz.category_name }}</td>
         <td>{{ quiz.difficulty }}</td>
 
         <td>
@@ -148,7 +148,13 @@
             </form>
         </td>
     </tr>
-    {% endfor %}
+    {% else %}
+    <tr>
+        <td colspan="5" style="text-align:center; padding:20px;">
+            No quizzes found.
+        </td>
+    </tr>
+{% endfor %}
 </table>
 
     </div>
