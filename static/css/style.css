@@ -2023,3 +2023,151 @@ body:has(.result-page) {
 .profile-card form button:hover {
     background: var(--primary--dark);
 }
+
+/* =================================
+   DASHBOARD HEADER BUTTONS
+================================= */
+
+.header-auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.header-auth-buttons .header-login-btn,
+.header-auth-buttons .header-register-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.header-auth-buttons .header-login-btn {
+    background: #ffffff;
+    color: #7865f5;
+    border: 2px solid #7865f5;
+}
+
+.header-auth-buttons .header-login-btn:hover {
+    background: #7865f5;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.header-auth-buttons .header-register-btn {
+    background: linear-gradient(135deg, #7865f5, #5944d5);
+    color: #ffffff;
+    border: 2px solid #7865f5;
+    box-shadow: 0 4px 12px rgba(120, 101, 245, 0.25);
+}
+
+.header-auth-buttons .header-register-btn:hover {
+    background: linear-gradient(135deg, #6550e8, #4332b9);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(120, 101, 245, 0.3);
+}
+
+/* =================================
+   WELCOME BANNER EXPLORE BUTTON
+================================= */
+
+.welcome-banner .banner-explore-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+    padding: 11px 22px;
+    background: #ffffff;
+    color: #6250df;
+    border: 2px solid #ffffff;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.welcome-banner .banner-explore-btn:hover {
+    background: #eeeaff;
+    color: #4935c0;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.header-auth-buttons a:focus-visible,
+.welcome-banner .banner-explore-btn:focus-visible {
+    outline: 3px solid #a99cff;
+    outline-offset: 4px;
+}
+
+
+/* =================================
+   POPULAR CATEGORIES - CARD DESIGN
+================================= */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 22px;
+}
+
+.category-grid .category-card {
+    display: block;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #eeeafc;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #20243a;
+    box-shadow: 0 3px 12px rgba(35, 25, 80, 0.04);
+    transition: all 0.3s ease;
+}
+
+.category-grid .category-card:hover {
+    border-color: #7865f5;
+    background: #faf9ff;
+    transform: translateY(-5px);
+    box-shadow: 0 9px 22px rgba(120, 101, 245, 0.12);
+}
+
+.category-grid .category-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    font-size: 23px;
+}
+
+.category-grid .category-card h3 {
+    margin: 0 0 8px;
+    color: #20243a;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.category-grid .category-card p {
+    margin: 0;
+    color: #7865f5;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.category-grid .category-card:hover p {
+    color: #5944d5;
+}
+
+@media (max-width: 600px) {
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+}

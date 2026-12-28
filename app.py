@@ -3,12 +3,16 @@ import re
 import mysql.connector
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 from werkzeug.security import generate_password_hash, check_password_hash
+import os
 from db import get_db_connection
-from config import Config
 
 
 app = Flask(__name__)
-app.config.from_object(Config)
+
+app.config["SECRET_KEY"] = os.environ.get(
+    "SECRET_KEY",
+    "quizmaster-local-development-key"
+)
 
 
 # HOME PAGE
@@ -766,21 +770,20 @@ def profile():
 
             if existing_user:
                 flash('This email address is already registered.')
-
             else:
                 cursor.execute("""
-                    UPDATE users
-                    SET name = %s, email = %s
-                    WHERE user_id = %s
-                """, (name, email, session['user_id']))
+                UPDATE users
+                SET name = %s, email = %s
+                WHERE user_id = %s
+            """, (name, email, session['user_id']))
 
-                conn.commit()
+            conn.commit()
 
-# Update the current session with the new profile details
-session['name'] = name
-session['email'] = email
+        # Update the current session with the new profile details
+        session['name'] = name
+        session['email'] = email
 
-flash('Profile updated successfully!')
+        flash('Profile updated successfully!')
 
     cursor.execute("""
         SELECT name, email, role
@@ -815,8 +818,6 @@ flash('Profile updated successfully!')
         user=user,
         top_interests=top_interests
     )
-
-
 # CHANGE PASSWORD
 @app.route('/change-password', methods=['GET', 'POST'])
 def change_password():
@@ -1779,4 +1780,4 @@ def all_categories():
 )
 
 if __name__ == '__main__':
-    app.run(debug=False)
+    app.run(debug=True)
