@@ -7,11 +7,249 @@
     <title>My Results | QuizMaster</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', Arial, sans-serif;
+            background: #f5f4fb;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #17172e;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 30px 20px;
+            color: white;
+            z-index: 1000;
+        }
+
+        .sidebar-logo {
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 45px;
+            padding-left: 10px;
+        }
+
+        .sidebar-logo span {
+            color: #7865f5;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 14px 15px;
+            color: #c5c5d8;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #7865f5;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+        .my-results-page {
+            margin-left: 250px;
+            padding: 40px;
+        }
+
+        .my-results-header {
+            margin-bottom: 30px;
+        }
+
+        .my-results-header h1 {
+            color: #17172e;
+            font-size: 30px;
+            margin: 0 0 10px;
+        }
+
+        .my-results-header p {
+            color: #777;
+            margin: 0;
+        }
+
+        /* RESULTS TABLE */
+        .results-table-container {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            overflow-x: auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        .results-table th {
+            background: #f5f3ff;
+            color: #17172e;
+            padding: 16px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .results-table td {
+            padding: 17px 16px;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .results-table tbody tr:hover {
+            background: #faf9ff;
+        }
+
+        .history-percentage {
+            background: #e9e5ff;
+            color: #7865f5;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* EMPTY RESULTS */
+        .no-results {
+            background: white;
+            padding: 55px 25px;
+            text-align: center;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .no-results h2 {
+            color: #17172e;
+        }
+
+        .no-results p {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .browse-quizzes-btn {
+            display: inline-block;
+            background: #7865f5;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .browse-quizzes-btn:hover {
+            background: #6250df;
+        }
+
+        .back-home-btn {
+            display: inline-block;
+            margin-top: 25px;
+            color: #7865f5;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 15px;
+            }
+
+            .sidebar-logo {
+                margin-bottom: 15px;
+            }
+
+            .sidebar-menu {
+                flex-direction: row;
+                overflow-x: auto;
+                gap: 5px;
+            }
+
+            .sidebar-menu a {
+                white-space: nowrap;
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .my-results-page {
+                margin-left: 0;
+                padding: 25px 18px;
+            }
+
+            .my-results-header h1 {
+                font-size: 25px;
+            }
+
+            .results-table-container {
+                padding: 15px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <div class="my-results-page">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            Quiz<span>Master</span>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="{{ url_for('home') }}">
+               ▦ Dashboard
+            </a>
+
+            <a href="{{ url_for('quizzes') }}">
+              ▤ Explore Quizzes
+            </a>
+
+            <a href="{{ url_for('my_results') }}" class="active">
+               ◷ My History
+            </a>
+
+            <a href="{{ url_for('profile') }}">
+              👤  My Profile
+            </a>
+
+            <a href="{{ url_for('analytics') }}">
+              📊 Performance Analytics
+            </a>
+
+            <a href="{{ url_for('admin_login') }}">
+               🔐 Admin Login
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="my-results-page">
 
         <div class="my-results-header">
             <h1>My Quiz History 📊</h1>
@@ -72,11 +310,7 @@
 
         {% endif %}
 
-        <a href="{{ url_for('home') }}" class="back-home-btn">
-            ← Back to Dashboard
-        </a>
-
-    </div>
+    </main>
 
 </body>
 </html>
