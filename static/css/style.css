@@ -674,24 +674,35 @@ footer {
     font-size: 11px;
 }
 
-/* 9. LOGIN AND REGISTRATION
-========================================================= */
+/* =========================================
+   LOGIN AND REGISTRATION PAGE BACKGROUND
+========================================= */
 
-.register-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
+body.auth-page {
     min-height: 100vh;
-    padding: 35px 20px;
+    background: #e9e3f8 !important;
+}
 
-    background:
-        radial-gradient(circle at 12% 15%,
-        rgba(113, 97, 232, 0.10), transparent 32%),
-        radial-gradient(circle at 88% 85%,
-        rgba(91, 143, 245, 0.10), transparent 30%),
-        #f7f8fc;
+.auth-page .register-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+
+    background: linear-gradient(
+        135deg,
+        #e6def7 0%,
+        #dcd2f2 50%,
+        #eee9fa 100%
+    ) !important;
+}
+
+.auth-page .register-card {
+    background: #ffffff;
+    border: 1px solid #e8e1f7;
+    box-shadow: 0 15px 40px rgba(74, 55, 130, 0.13);
 }
 
 .register-card {
@@ -1580,22 +1591,3 @@ body.auth-page {
     ) !important;
 }
 
-/* =================================
-   QUIZMASTER LOGIN PAGE BACKGROUND
-================================= */
-
-body.auth-page {
-    min-height: 100vh;
-    margin: 0;
-    background: linear-gradient(
-        135deg,
-        #e7e3f8 0%,
-        #ddd7f3 50%,
-        #eeeafb 100%
-    ) !important;
-}
-
-/* Keep login card white */
-.auth-page .register-card {
-    background: #ffffff;
-}
