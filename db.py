@@ -9,25 +9,27 @@ except ImportError:
 
 
 def get_db_connection():
-    host = os.environ.get("MYSQL_HOST") or (
+    host = os.getenv("MYSQL_HOST") or (
         Config.MYSQL_HOST if Config else None
     )
-    user = os.environ.get("MYSQL_USER") or (
+    user = os.getenv("MYSQL_USER") or (
         Config.MYSQL_USER if Config else None
     )
-    password = os.environ.get("MYSQL_PASSWORD") or (
+    password = os.getenv("MYSQL_PASSWORD") or (
         Config.MYSQL_PASSWORD if Config else None
     )
-    database = os.environ.get("MYSQL_DATABASE") or (
+    database = os.getenv("MYSQL_DATABASE") or (
         Config.MYSQL_DATABASE if Config else None
     )
-    port = int(os.environ.get("MYSQL_PORT") or (
+    port = int(os.getenv("MYSQL_PORT") or (
         Config.MYSQL_PORT if Config else 3306
     ))
-
-    ssl_ca = os.environ.get("MYSQL_SSL_CA") or (
+    ssl_ca = os.getenv("MYSQL_SSL_CA") or (
         Config.MYSQL_SSL_CA if Config else None
     )
+
+    if not all([host, user, password, database]):
+        raise ValueError("Database environment variables are missing.")
 
     connection_config = {
         "host": host,
@@ -37,17 +39,18 @@ def get_db_connection():
         "database": database,
         "use_pure": True
     }
+
     if ssl_ca:
         if not os.path.isabs(ssl_ca):
             ssl_ca = os.path.join(
-            os.path.dirname(os.path.abspath(__file__)),
-            ssl_ca
-        )
+                os.path.dirname(os.path.abspath(__file__)),
+                ssl_ca
+            )
 
-    connection_config.update({
-        "ssl_ca": ssl_ca,
-        "ssl_verify_cert": True,
-        "ssl_verify_identity": True
-    })
+        connection_config.update({
+            "ssl_ca": ssl_ca,
+            "ssl_verify_cert": True,
+            "ssl_verify_identity": True
+        })
 
     return mysql.connector.connect(**connection_config)
