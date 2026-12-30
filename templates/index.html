@@ -19,32 +19,54 @@
 <div class="dashboard">
 
     <!-- Sidebar -->
-    <aside class="sidebar">
+<aside class="sidebar">
 
-        <div class="logo">
-            <span class="logo-icon">Q</span>
-            <h2>QuizMaster</h2>
-        </div>
+    <div class="logo">
+        <span class="logo-icon">Q</span>
+        <h2>QuizMaster</h2>
+    </div>
 
-        <p class="menu-title">MENU</p>
+    <p class="menu-title">MENU</p>
 
-        <nav>
-            <a href="{{ url_for('home') }}" class="nav-link active">▦ Dashboard</a>
-            <a href="{{ url_for('quizzes') }}" class="nav-link">▤ Explore Quizzes</a>
-            <a href="{{ url_for('my_results') }}" class="nav-link">◷ My History</a>
-            <a href="{{ url_for('profile') }}" class="nav-link">👤 My Profile</a>
-            <a href="{{ url_for('analytics') }}" class="nav-link">📊 Performance Analytics</a>
-            <a href="{{ url_for('admin_login') }}" class="nav-link">🔐 Admin Login</a>
-        </nav>
+    <!-- Main Navigation -->
+    <nav class="sidebar-nav">
 
-        <div class="sidebar-bottom">
-            
-            <a href="{{ url_for('logout') }}" class="nav-link">↪ Logout</a>
-        </div>
+        <a href="{{ url_for('home') }}" class="nav-link active">
+            ▦ Dashboard
+        </a>
 
-    </aside>
+        <a href="{{ url_for('quizzes') }}" class="nav-link">
+            ▤ Explore Quizzes
+        </a>
 
+        <a href="{{ url_for('my_results') }}" class="nav-link">
+            ◷ My History
+        </a>
 
+        <a href="{{ url_for('analytics') }}" class="nav-link">
+            📊 Performance Analytics
+        </a>
+
+    </nav>
+
+    <!-- Bottom Navigation -->
+    <div class="sidebar-bottom">
+
+        <a href="{{ url_for('profile') }}" class="nav-link">
+            👤 My Profile
+        </a>
+
+        <a href="{{ url_for('admin_login') }}" class="nav-link">
+            🔐 Admin Login
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="nav-link">
+            ↪ Logout
+        </a>
+
+    </div>
+
+</aside>
     <!-- Main Content -->
     <main class="main-content">
 
@@ -166,7 +188,9 @@
                         <p>Choose a subject and test your knowledge.</p>
                     </div>
 
-                    <a href="{{ url_for('all_categories') }}">View all →</a>
+                    <a href="{{ url_for('all_categories') }}" class="view-all-btn">
+    View All →
+</a>
 
                 </div>
 

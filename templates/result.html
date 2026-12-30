@@ -79,10 +79,10 @@
 
             <div class="result-buttons">
 
-               <a href="{{ url_for('start_quiz', quiz_id=quiz.quiz_id, retry=1) }}"
-   class="retry-btn">
-    Try Again ↻
-</a>
+                <a href="{{ url_for('start_quiz', quiz_id=quiz.quiz_id, retry=1) }}"
+                   class="retry-btn">
+                    Try Again ↻
+                </a>
 
                 <a href="{{ url_for('quizzes') }}"
                    class="result-home-btn">
@@ -90,10 +90,11 @@
                 </a>
 
                 <a href="{{ url_for('review_answers', attempt_id=attempt_id) }}"
-   class="review-answer-btn">
-    <span>Review Your Answers</span>
-    <span>→</span>
-</a>
+                   class="review-answer-btn">
+                    <span>Review Your Answers</span>
+                    <span>→</span>
+                </a>
+
             </div>
 
         </div>
@@ -102,3 +103,4 @@
 
 </body>
 </html>
+```

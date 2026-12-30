@@ -217,31 +217,55 @@
 
 <body>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
+    <!-- Sidebar -->
+<aside class="sidebar">
 
-        <div class="sidebar-logo">
-            Quiz<span>Master</span>
-        </div>
+    <div class="logo">
+        <span class="logo-icon">Q</span>
+        <h2>QuizMaster</h2>
+    </div>
 
-        <nav class="sidebar-menu">
-            <a href="{{ url_for('home') }}">▦ Dashboard</a>
+    <p class="menu-title">MENU</p>
 
-            <a href="{{ url_for('quizzes') }}" class="active">
-                ▤ Explore Quizzes
-            </a>
+    <!-- Main Navigation -->
+    <nav class="sidebar-nav">
 
-            <a href="{{ url_for('my_results') }}">◷ My History</a>
+        <a href="{{ url_for('home') }}" class="nav-link active">
+            ▦ Dashboard
+        </a>
 
-            <a href="{{ url_for('profile') }}">👤 My Profile</a>
+        <a href="{{ url_for('quizzes') }}" class="nav-link">
+            ▤ Explore Quizzes
+        </a>
 
-            <a href="{{ url_for('analytics') }}">📊 Performance Analytics</a>
+        <a href="{{ url_for('my_results') }}" class="nav-link">
+            ◷ My History
+        </a>
 
-            <a href="{{ url_for('admin_login') }}">🔐 Admin Login</a>
-        </nav>
+        <a href="{{ url_for('analytics') }}" class="nav-link">
+            📊 Performance Analytics
+        </a>
 
-    </aside>
+    </nav>
 
+    <!-- Bottom Navigation -->
+    <div class="sidebar-bottom">
+
+        <a href="{{ url_for('profile') }}" class="nav-link">
+            👤 My Profile
+        </a>
+
+        <a href="{{ url_for('admin_login') }}" class="nav-link">
+            🔐 Admin Login
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="nav-link">
+            ↪ Logout
+        </a>
+
+    </div>
+
+</aside>
     <!-- MAIN CONTENT -->
     <main class="quiz-list-page">
 
