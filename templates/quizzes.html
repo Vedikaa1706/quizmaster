@@ -217,7 +217,7 @@
 
 <body>
 
-    <!-- Sidebar -->
+   <!-- Sidebar -->
 <aside class="sidebar">
 
     <div class="logo">
@@ -227,35 +227,39 @@
 
     <p class="menu-title">MENU</p>
 
-    <!-- Main Navigation -->
     <nav class="sidebar-nav">
 
-        <a href="{{ url_for('home') }}" class="nav-link active">
+        <a href="{{ url_for('home') }}"
+           class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">
             ▦ Dashboard
         </a>
 
-        <a href="{{ url_for('quizzes') }}" class="nav-link">
+        <a href="{{ url_for('quizzes') }}"
+           class="nav-link {% if request.endpoint == 'quizzes' %}active{% endif %}">
             ▤ Explore Quizzes
         </a>
 
-        <a href="{{ url_for('my_results') }}" class="nav-link">
+        <a href="{{ url_for('my_results') }}"
+           class="nav-link {% if request.endpoint == 'my_results' %}active{% endif %}">
             ◷ My History
         </a>
 
-        <a href="{{ url_for('analytics') }}" class="nav-link">
+        <a href="{{ url_for('analytics') }}"
+           class="nav-link {% if request.endpoint == 'analytics' %}active{% endif %}">
             📊 Performance Analytics
         </a>
 
     </nav>
 
-    <!-- Bottom Navigation -->
     <div class="sidebar-bottom">
 
-        <a href="{{ url_for('profile') }}" class="nav-link">
+        <a href="{{ url_for('profile') }}"
+           class="nav-link {% if request.endpoint == 'profile' %}active{% endif %}">
             👤 My Profile
         </a>
 
-        <a href="{{ url_for('admin_login') }}" class="nav-link">
+        <a href="{{ url_for('admin_login') }}"
+           class="nav-link {% if request.endpoint == 'admin_login' %}active{% endif %}">
             🔐 Admin Login
         </a>
 

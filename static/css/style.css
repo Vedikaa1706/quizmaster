@@ -2871,3 +2871,214 @@ input[type="radio"] {
         padding: 25px 18px;
     }
 }
+
+/* ==========================================
+   QUIZMASTER - REVIEW YOUR ANSWERS PAGE
+========================================== */
+
+.friendly-review {
+    min-height: 100vh;
+    padding: 45px 25px;
+    background: linear-gradient(
+        135deg,
+        #e7e3f8 0%,
+        #ddd7f3 50%,
+        #eeeafb 100%
+    );
+}
+
+/* Page Heading */
+.review-heading {
+    text-align: center;
+    color: #252344;
+    margin-bottom: 35px;
+}
+
+.review-heading h1 {
+    font-size: 30px;
+    font-weight: 750;
+    margin-bottom: 10px;
+}
+
+.review-heading p {
+    color: #686481;
+    font-size: 15px;
+}
+
+/* Individual Question Cards */
+.friendly-question {
+    max-width: 850px;
+    margin: 0 auto 22px;
+    padding: 25px 28px;
+    background: #ffffff;
+    border: 1px solid #e5e0f5;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(52, 40, 100, 0.07);
+}
+
+/* Question Number */
+.question-top {
+    color: #7161e8;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+}
+
+/* Question Text */
+.friendly-question h3 {
+    color: #252344;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Correct Answer Card */
+.friendly-correct {
+    background: #edfaf3;
+    border-left: 4px solid #24a36a;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+/* Wrong Answer Card */
+.friendly-wrong {
+    background: #fff0f0;
+    border-left: 4px solid #e35d6a;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+/* Answer Text */
+.your-answer,
+.correct-answer {
+    color: #34324c;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+/* Explanation */
+.friendly-explanation {
+    background: #f3f1ff;
+    border: 1px solid #e5e0ff;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 16px;
+    color: #514b75;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Footer */
+.review-footer {
+    text-align: center;
+    margin-top: 35px;
+}
+
+/* Back Button */
+.friendly-back-btn {
+    display: inline-block;
+    padding: 13px 26px;
+    background: linear-gradient(135deg, #7161e8, #8978f3);
+    color: #ffffff !important;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 650;
+    transition: all 0.25s ease;
+    box-shadow: 0 5px 14px rgba(113, 97, 232, 0.2);
+}
+
+.friendly-back-btn:hover {
+    background: #5e4ed0;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(113, 97, 232, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .friendly-review {
+        padding: 28px 14px;
+    }
+
+    .review-heading h1 {
+        font-size: 24px;
+    }
+
+    .friendly-question {
+        padding: 20px 17px;
+    }
+
+    .friendly-question h3 {
+        font-size: 16px;
+    }
+}
+
+
+/* SIDEBAR NAVIGATION FIX */
+
+.sidebar .nav-link,
+.sidebar .nav-link:link,
+.sidebar .nav-link:visited {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+
+    color: #c4c3d5 !important;
+    background: transparent;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 13.5px;
+    font-weight: 550;
+    line-height: 1.5;
+
+    text-decoration: none !important;
+    box-sizing: border-box;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar .nav-link:hover {
+    color: #ffffff !important;
+    background: rgba(120, 101, 245, 0.15);
+    text-decoration: none !important;
+}
+
+.sidebar .nav-link.active,
+.sidebar .nav-link.active:link,
+.sidebar .nav-link.active:visited {
+    color: #ffffff !important;
+    background: #7865f5 !important;
+    font-weight: 650;
+    text-decoration: none !important;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(120, 101, 245, 0.20);
+}
+/* Sidebar navigation spacing correction */
+
+.sidebar .menu-title {
+    margin-bottom: 17px;
+}
+
+.sidebar .sidebar-nav {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.sidebar .nav-link {
+    margin: 0;
+    text-decoration: none !important;
+}
+
+.sidebar .sidebar-bottom {
+    margin-top: auto;
+}
